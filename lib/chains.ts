@@ -1,6 +1,7 @@
 import { Address } from "viem";
 import { polygon, arbitrum, base, mainnet } from "viem/chains";
 import { ChainConfig, ChainKey } from "@/types";
+import { ARBITRUM_ONE_V1_CONTRACTS, UNAVAILABLE_CHAIN_REASON } from "./contractRegistry";
 
 export const CHAINS: Record<ChainKey, ChainConfig> = {
   polygon: {
@@ -8,36 +9,37 @@ export const CHAINS: Record<ChainKey, ChainConfig> = {
     name: polygon.name,
     rpc: "https://polygon-rpc.com",
     explorer: "https://polygonscan.com",
-    factoryAddress: (process.env.NEXT_PUBLIC_POLYGON_FACTORY_ADDRESS ??
-      "0x0000000000000000000000000000000000000000") as Address,
+    status: "unavailable",
+    statusReason: UNAVAILABLE_CHAIN_REASON,
   },
   arbitrum: {
     id: arbitrum.id,
-    name: arbitrum.name,
+    name: "Arbitrum One",
     rpc: "https://arb1.arbitrum.io/rpc",
     explorer: "https://arbiscan.io",
-    factoryAddress: (process.env.NEXT_PUBLIC_ARBITRUM_FACTORY_ADDRESS ??
-      "0x0000000000000000000000000000000000000000") as Address,
+    status: "live",
+    factoryAddress: ARBITRUM_ONE_V1_CONTRACTS.contracts.smartPiggies as Address,
   },
   base: {
     id: base.id,
     name: base.name,
     rpc: "https://mainnet.base.org",
     explorer: "https://basescan.org",
-    factoryAddress: (process.env.NEXT_PUBLIC_BASE_FACTORY_ADDRESS ??
-      "0x0000000000000000000000000000000000000000") as Address,
+    status: "unavailable",
+    statusReason: UNAVAILABLE_CHAIN_REASON,
   },
   ethereum: {
     id: mainnet.id,
     name: mainnet.name,
     rpc: "https://eth.llamarpc.com",
     explorer: "https://etherscan.io",
-    factoryAddress: (process.env.NEXT_PUBLIC_ETHEREUM_FACTORY_ADDRESS ??
-      "0x0000000000000000000000000000000000000000") as Address,
+    status: "unavailable",
+    statusReason: UNAVAILABLE_CHAIN_REASON,
   },
 };
 
-export const SUPPORTED_CHAINS = [polygon, arbitrum, base, mainnet];
+export const SUPPORTED_CHAINS = [arbitrum] as const;
+export const LIVE_CHAIN_KEYS: ChainKey[] = ["arbitrum"];
 
 export const CHAIN_KEYS: ChainKey[] = ["polygon", "arbitrum", "base", "ethereum"];
 

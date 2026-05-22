@@ -5,6 +5,7 @@ import { Address } from "viem";
 import { piggyOptionAbi } from "@/lib/abis";
 import { toast } from "sonner";
 import { OptionDetails } from "@/types";
+import { READ_ONLY_EXPLORER_MODE } from "@/lib/contracts";
 
 export function useOptionDetails(optionAddress: Address, chainId?: number) {
   const { data, isLoading, error } = useReadContract({
@@ -20,6 +21,10 @@ export function useOptionDetails(optionAddress: Address, chainId?: number) {
 export function useTransferOption(optionAddress: Address, chainId?: number) {
   const { writeContract, isPending } = useWriteContract();
   const transfer = async (to: Address) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Write flows are disabled in read-only V1 explorer mode");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {
@@ -41,6 +46,10 @@ export function useTransferOption(optionAddress: Address, chainId?: number) {
 export function useRequestSettlement(optionAddress: Address, chainId?: number) {
   const { writeContract, isPending } = useWriteContract();
   const request = async (oracleFee: bigint, value?: bigint) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Settlement flows are disabled pending admin/oracle verification");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {
@@ -63,6 +72,10 @@ export function useRequestSettlement(optionAddress: Address, chainId?: number) {
 export function useSettleOption(optionAddress: Address, chainId?: number) {
   const { writeContract, isPending } = useWriteContract();
   const settle = async () => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Settlement flows are disabled pending admin/oracle verification");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {
@@ -83,6 +96,10 @@ export function useSettleOption(optionAddress: Address, chainId?: number) {
 export function useSplitOption(optionAddress: Address, chainId?: number) {
   const { writeContract, isPending, data: hash } = useWriteContract();
   const split = async (splitAmount: bigint) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Write flows are disabled in read-only V1 explorer mode");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {
@@ -104,6 +121,10 @@ export function useSplitOption(optionAddress: Address, chainId?: number) {
 export function useReclaimCollateral(optionAddress: Address, chainId?: number) {
   const { writeContract, isPending } = useWriteContract();
   const reclaim = async () => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Write flows are disabled in read-only V1 explorer mode");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {

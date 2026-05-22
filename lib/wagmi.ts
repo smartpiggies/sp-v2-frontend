@@ -3,14 +3,21 @@
 import { getDefaultConfig, RainbowKitProvider } from "@rainbow-me/rainbowkit";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { WagmiProvider } from "wagmi";
-import { polygon, arbitrum, base, mainnet } from "wagmi/chains";
+import { arbitrum } from "wagmi/chains";
 
-const projectId = process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID ?? "";
+export const walletConnectProjectId = process.env.NEXT_PUBLIC_WALLET_CONNECT_PROJECT_ID ?? "";
+export const walletConnectEnabled = walletConnectProjectId.length > 0;
+
+// RainbowKit requires a non-empty projectId at module initialization, even when
+// wallet UI is disabled. Use a public, obviously-non-production sentinel so the
+// read-only explorer can prerender without silently pretending WalletConnect is
+// configured. The ConnectButton stays disabled unless a real env value is set.
+const projectId = walletConnectProjectId || "smartpiggies-read-only-explorer";
 
 export const config = getDefaultConfig({
-  appName: "SmartPiggies V2",
+  appName: "SmartPiggies V1 Explorer",
   projectId,
-  chains: [polygon, arbitrum, base, mainnet],
+  chains: [arbitrum],
   ssr: true,
 });
 

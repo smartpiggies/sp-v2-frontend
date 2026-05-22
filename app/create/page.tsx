@@ -7,7 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { CHAINS } from "@/lib/chains";
+import { CHAINS, LIVE_CHAIN_KEYS } from "@/lib/chains";
+import { ARBITRUM_ONE_V1_CONTRACTS } from "@/lib/contractRegistry";
 
 const STEPS = ["Select Chain", "Option Type", "Parameters", "Review"];
 
@@ -19,9 +20,10 @@ const OPTION_TYPES = {
 
 export default function CreateOption() {
   const { isConnected } = useAccount();
+  const liveChains = LIVE_CHAIN_KEYS.map((key) => CHAINS[key]);
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({
-    chainId: 137,
+    chainId: ARBITRUM_ONE_V1_CONTRACTS.chainId,
     direction: "put" as string,
     style: "european" as string,
     settlement: "standard" as string,
@@ -48,6 +50,10 @@ export default function CreateOption() {
   return (
     <main className="flex min-h-screen flex-col items-center py-12 px-4">
       <h1 className="text-3xl font-bold mb-2">Create Option</h1>
+      <p className="mb-6 max-w-2xl text-center text-sm text-muted-foreground">
+        SmartPiggies is running as a read-only V1 explorer. Creating options,
+        auctions, and settlement transactions are disabled pending admin and oracle verification.
+      </p>
 
       {/* Step indicator */}
       <div className="flex gap-2 mb-8">
@@ -63,10 +69,11 @@ export default function CreateOption() {
           <div className="space-y-4">
             <Label>Select Chain</Label>
             <div className="grid grid-cols-2 gap-3">
-              {Object.values(CHAINS).map((chain) => (
+              {liveChains.map((chain) => (
                 <button
                   key={chain.id}
                   onClick={() => update("chainId", chain.id)}
+                  disabled
                   className={`p-4 rounded-lg border text-left transition-colors ${
                     form.chainId === chain.id
                       ? "border-primary bg-primary/5"
@@ -74,10 +81,15 @@ export default function CreateOption() {
                   }`}
                 >
                   <p className="font-medium">{chain.name}</p>
-                  <p className="text-sm text-muted-foreground">Chain ID: {chain.id}</p>
+                  <p className="text-sm text-muted-foreground">
+                    Chain ID: {chain.id}. Read-only explorer only.
+                  </p>
                 </button>
               ))}
             </div>
+            <p className="text-sm text-muted-foreground">
+              Polygon, Base, and Ethereum remain unavailable until their V1 addresses are verified.
+            </p>
           </div>
         )}
 
@@ -218,8 +230,8 @@ export default function CreateOption() {
               Next
             </Button>
           ) : (
-            <Button onClick={() => alert("Submit transaction (not yet wired)")}>
-              Submit Transaction
+            <Button disabled>
+              Write Flow Disabled
             </Button>
           )}
         </div>

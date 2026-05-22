@@ -5,29 +5,19 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
+import { ARBITRUM_ONE_V1_CONTRACTS } from "@/lib/contractRegistry";
 
 const DEMO_OPTIONS = [
   {
-    id: "137:0xabc:1",
-    chain: "Polygon",
-    type: "PUT",
-    style: "European",
-    underlying: "ETH",
-    strike: "$3,000",
-    expiry: "2026-06-30",
-    collateral: "1,000 USDC",
-    status: "Active",
-  },
-  {
-    id: "42161:0xdef:2",
+    id: `${ARBITRUM_ONE_V1_CONTRACTS.chainId}:${ARBITRUM_ONE_V1_CONTRACTS.contracts.smartPiggies}`,
     chain: "Arbitrum",
-    type: "CALL",
-    style: "American",
-    underlying: "BTC",
-    strike: "$70,000",
-    expiry: "2026-07-15",
-    collateral: "0.5 WBTC",
-    status: "Active",
+    type: "V1",
+    style: "Explorer",
+    underlying: "ETH, BTC, XAU, XAG, LINK",
+    strike: "On-chain",
+    expiry: "On-chain",
+    collateral: "TruffleToken",
+    status: "Read-only",
   },
 ];
 
@@ -43,12 +33,16 @@ export default function Explore() {
 
   return (
     <main className="flex min-h-screen flex-col items-center py-12 px-4">
-      <h1 className="text-3xl font-bold mb-6">Explore Options</h1>
+      <h1 className="text-3xl font-bold mb-2">Read-only V1 Explorer</h1>
+      <p className="mb-6 max-w-3xl text-center text-sm text-muted-foreground">
+        Arbitrum One is the only enabled live chain. Write and settlement flows are disabled
+        pending admin and oracle verification.
+      </p>
 
       {/* Filters */}
       <div className="flex gap-3 mb-6 flex-wrap">
         <div className="flex gap-1">
-          {["all", "Polygon", "Arbitrum", "Base", "Ethereum"].map((c) => (
+          {["all", "Arbitrum"].map((c) => (
             <Button
               key={c}
               size="sm"
@@ -60,7 +54,7 @@ export default function Explore() {
           ))}
         </div>
         <div className="flex gap-1">
-          {["all", "PUT", "CALL"].map((t) => (
+          {["all", "V1"].map((t) => (
             <Button
               key={t}
               size="sm"
@@ -97,9 +91,7 @@ export default function Explore() {
                     </Link>
                   </td>
                   <td className="p-3">
-                    <Badge variant={opt.type === "PUT" ? "destructive" : "default"}>
-                      {opt.type}
-                    </Badge>
+                    <Badge>{opt.type}</Badge>
                   </td>
                   <td className="p-3">{opt.underlying}</td>
                   <td className="p-3">{opt.strike}</td>
@@ -113,7 +105,7 @@ export default function Explore() {
               {filtered.length === 0 && (
                 <tr>
                   <td colSpan={7} className="p-8 text-center text-muted-foreground">
-                    No options found. Contracts not deployed yet.
+                    No V1 records found for the current filter.
                   </td>
                 </tr>
               )}

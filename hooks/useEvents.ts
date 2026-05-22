@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { getPublicClient } from "@/lib/viem";
 import { Address, Log } from "viem";
-import { piggyFactoryAbi, piggyOptionAbi, auctionManagerAbi } from "@/lib/abis";
+import { piggyFactoryAbi } from "@/lib/abis";
+import { getContractAddresses } from "@/lib/contracts";
 
 export interface FactoryEvent {
   type: "PiggyCreated";
@@ -27,9 +28,14 @@ export function useFactoryEvents(chainId: number) {
     async function fetchEvents() {
       setIsLoading(true);
       try {
+        const { factory } = getContractAddresses(chainId);
+        if (!factory) {
+          setEvents([]);
+          return;
+        }
         const client = getPublicClient(chainId);
         const logs = await client.getLogs({
-          address: process.env.NEXT_PUBLIC_FACTORY as Address,
+          address: factory,
           event: piggyFactoryAbi[0], // PiggyCreated event
           fromBlock: 0n,
           toBlock: "latest",

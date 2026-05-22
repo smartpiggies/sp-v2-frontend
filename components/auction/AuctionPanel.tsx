@@ -20,10 +20,10 @@ interface AuctionPanelProps {
 export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelProps) {
   const { auction, isLoading: auctionLoading } = useAuctionDetails(optionAddress, chainId);
   const { currentPrice, isLoading: priceLoading } = useCurrentAuctionPrice(optionAddress, chainId);
-  const { start, isPending: startPending } = useStartAuction(chainId);
-  const { placeBid, isPending: bidPending } = usePlaceBid(chainId);
-  const { end, isPending: endPending } = useEndAuction(chainId);
-  const { satisfy, isPending: satisfyPending } = useSatisfyAuction(chainId);
+  const { start } = useStartAuction(chainId);
+  const { placeBid } = usePlaceBid(chainId);
+  const { end } = useEndAuction(chainId);
+  const { satisfy } = useSatisfyAuction(chainId);
 
   const [startPrice, setStartPrice] = useState("");
   const [reservePrice, setReservePrice] = useState("");
@@ -46,6 +46,9 @@ export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelP
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
+        <p className="text-sm text-muted-foreground">
+          Auction write flows are disabled in read-only V1 explorer mode.
+        </p>
         {!isActive ? (
           <div className="space-y-4">
             <p className="text-sm text-muted-foreground">No active auction for this option.</p>
@@ -80,7 +83,7 @@ export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelP
                 </div>
                 <Button
                   className="w-full"
-                  disabled={startPending}
+                  disabled
                   onClick={() =>
                     start(
                       optionAddress,
@@ -94,7 +97,7 @@ export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelP
                     )
                   }
                 >
-                  {startPending ? "Starting..." : "Start Auction"}
+                  Start Auction Disabled
                 </Button>
               </div>
             )}
@@ -132,18 +135,18 @@ export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelP
                 </div>
                 <Button
                   className="w-full"
-                  disabled={bidPending}
+                  disabled
                   onClick={() => placeBid(optionAddress, BigInt(oracleFee))}
                 >
-                  {bidPending ? "Placing Bid..." : "Place Bid"}
+                  Place Bid Disabled
                 </Button>
                 <Button
                   className="w-full"
                   variant="outline"
-                  disabled={satisfyPending}
+                  disabled
                   onClick={() => satisfy(optionAddress)}
                 >
-                  {satisfyPending ? "Satisfying..." : "Satisfy Auction"}
+                  Satisfy Auction Disabled
                 </Button>
               </div>
             )}
@@ -151,10 +154,10 @@ export function AuctionPanel({ optionAddress, chainId, isHolder }: AuctionPanelP
               <Button
                 className="w-full"
                 variant="destructive"
-                disabled={endPending}
+                disabled
                 onClick={() => end(optionAddress)}
               >
-                {endPending ? "Ending..." : "End Auction"}
+                End Auction Disabled
               </Button>
             )}
           </div>

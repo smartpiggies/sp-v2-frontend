@@ -19,7 +19,7 @@ export function Header() {
               Explore
             </Link>
             <Link href="/create" className="transition-colors hover:text-foreground/80 text-foreground/60">
-              Create
+              Create Disabled
             </Link>
             <Link href="/portfolio" className="transition-colors hover:text-foreground/80 text-foreground/60">
               Portfolio

@@ -1,7 +1,37 @@
 import * as React from "react"
-import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
+
+function composeRefs<T>(
+  ...refs: Array<React.ForwardedRef<T> | undefined>
+) {
+  return (node: T) => {
+    refs.forEach((ref) => {
+      if (typeof ref === "function") {
+        ref(node)
+      } else if (ref) {
+        ref.current = node
+      }
+    })
+  }
+}
+
+const Slot = React.forwardRef<
+  HTMLElement,
+  React.HTMLAttributes<HTMLElement> & { children?: React.ReactNode }
+>(({ children, className, ...props }, ref) => {
+  if (!React.isValidElement(children)) {
+    return null
+  }
+
+  return React.cloneElement(children, {
+    ...props,
+    ...children.props,
+    className: cn(className, children.props.className),
+    ref: composeRefs((children as React.ReactElement & { ref?: React.Ref<HTMLElement> }).ref, ref),
+  })
+})
+Slot.displayName = "Slot"
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",

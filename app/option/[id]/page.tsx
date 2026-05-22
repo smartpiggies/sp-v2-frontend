@@ -4,6 +4,7 @@ import { useParams } from "next/navigation";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ARBITRUM_ONE_V1_CONTRACTS } from "@/lib/contractRegistry";
 
 export default function OptionDetail() {
   const params = useParams();
@@ -12,18 +13,18 @@ export default function OptionDetail() {
   // Placeholder — will fetch from backend API / on-chain
   const option = {
     id,
-    type: "PUT",
-    style: "European",
-    settlement: "Standard",
-    underlying: "ETH",
-    strikePrice: "$3,000",
-    expiry: "2026-06-30",
-    collateralToken: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
-    collateralAmount: "1,000 USDC",
-    writer: "0x1234...5678",
-    holder: "0xabcd...ef01",
-    chain: "Polygon (137)",
-    status: "Active",
+    type: "V1",
+    style: "Explorer",
+    settlement: "Disabled pending verification",
+    underlying: "ETH, BTC, XAU, XAG, LINK",
+    strikePrice: "On-chain",
+    expiry: "On-chain",
+    collateralToken: ARBITRUM_ONE_V1_CONTRACTS.contracts.truffleToken,
+    collateralAmount: "On-chain",
+    writer: "On-chain",
+    holder: "On-chain",
+    chain: "Arbitrum One (42161)",
+    status: "Read-only",
   };
 
   return (
@@ -31,9 +32,7 @@ export default function OptionDetail() {
       <div className="w-full max-w-3xl">
         <div className="flex items-center gap-3 mb-6">
           <h1 className="text-3xl font-bold">Option #{id}</h1>
-          <Badge variant={option.type === "PUT" ? "destructive" : "default"}>
-            {option.type}
-          </Badge>
+          <Badge>{option.type}</Badge>
           <Badge variant="outline">{option.style}</Badge>
           <Badge variant="outline">{option.status}</Badge>
         </div>
@@ -66,7 +65,7 @@ export default function OptionDetail() {
           <Card className="p-6">
             <h3 className="font-semibold mb-3">Auction</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              No active auction for this option.
+              Auction writes are disabled in read-only V1 explorer mode.
             </p>
             <Button variant="outline" disabled>
               Start Auction
@@ -76,7 +75,7 @@ export default function OptionDetail() {
           <Card className="p-6">
             <h3 className="font-semibold mb-3">Settlement</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Option must expire before settlement.
+              Settlement requests and payouts are disabled pending admin and oracle verification.
             </p>
             <Button variant="outline" disabled>
               Request Settlement
@@ -88,7 +87,7 @@ export default function OptionDetail() {
         <Card className="p-6 mt-6">
           <h3 className="font-semibold mb-3">Activity</h3>
           <p className="text-sm text-muted-foreground">
-            No events recorded yet. Events will appear once contracts are deployed and indexed.
+            Read-only Arbitrum V1 activity will appear here after indexing is wired.
           </p>
         </Card>
       </div>

@@ -1,9 +1,8 @@
 "use client";
 
 import { useAccount, useWriteContract, useReadContract } from "wagmi";
-import { parseAbi } from "viem";
 import { piggyFactoryAbi } from "@/lib/abis";
-import { getContractAddresses } from "@/lib/contracts";
+import { getContractAddresses, READ_ONLY_EXPLORER_MODE } from "@/lib/contracts";
 import { toast } from "sonner";
 
 export function useCreatePiggy(chainId: number) {
@@ -22,8 +21,16 @@ export function useCreatePiggy(chainId: number) {
     isEuropean: boolean;
     isPut: boolean;
   }) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Write flows are disabled in read-only V1 explorer mode");
+      return;
+    }
     if (!address) {
       toast.error("Please connect your wallet");
+      return;
+    }
+    if (!factory) {
+      toast.error("No verified SmartPiggies contract for this chain");
       return;
     }
     writeContract(
@@ -70,8 +77,16 @@ export function useCreateRFP(chainId: number) {
     isEuropean: boolean;
     isPut: boolean;
   }) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Write flows are disabled in read-only V1 explorer mode");
+      return;
+    }
     if (!address) {
       toast.error("Please connect your wallet");
+      return;
+    }
+    if (!factory) {
+      toast.error("No verified SmartPiggies contract for this chain");
       return;
     }
     writeContract(

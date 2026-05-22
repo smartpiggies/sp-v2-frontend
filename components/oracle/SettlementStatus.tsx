@@ -15,8 +15,8 @@ interface SettlementStatusProps {
 }
 
 export function SettlementStatus({ optionAddress, chainId, details }: SettlementStatusProps) {
-  const { request, isPending: requestPending } = useRequestSettlement(optionAddress, chainId);
-  const { settle, isPending: settlePending } = useSettleOption(optionAddress, chainId);
+  const { request } = useRequestSettlement(optionAddress, chainId);
+  const { settle } = useSettleOption(optionAddress, chainId);
 
   const expired = isExpired(details.expiryTime);
   const canRequest = expired && !details.hasBeenSettled && !details.hasBeenCleared && details.settlementPrice === 0n;
@@ -39,22 +39,25 @@ export function SettlementStatus({ optionAddress, chainId, details }: Settlement
         </div>
       </CardHeader>
       <CardContent className="space-y-3">
+        <p className="text-sm text-muted-foreground">
+          Settlement writes are disabled in read-only V1 explorer mode pending admin and oracle verification.
+        </p>
         {canRequest && (
           <Button
             className="w-full"
-            disabled={requestPending}
+            disabled
             onClick={() => request(0n)}
           >
-            {requestPending ? "Requesting..." : "Request Settlement Price"}
+            Request Settlement Price Disabled
           </Button>
         )}
         {canSettle && details.settlementPrice !== 0n && (
           <Button
             className="w-full"
-            disabled={settlePending}
+            disabled
             onClick={() => settle()}
           >
-            {settlePending ? "Settling..." : "Settle Option"}
+            Settle Option Disabled
           </Button>
         )}
         {details.hasBeenSettled && (

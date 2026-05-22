@@ -5,6 +5,7 @@ import { Address } from "viem";
 import { oracleResolverAbi, oracleRegistryAbi } from "@/lib/abis";
 import { toast } from "sonner";
 import { PriceRequest } from "@/types";
+import { getContractAddresses, READ_ONLY_EXPLORER_MODE } from "@/lib/contracts";
 
 export function useRequestPrice(resolverAddress: Address, chainId?: number) {
   const { writeContract, isPending, data: hash } = useWriteContract();
@@ -14,6 +15,10 @@ export function useRequestPrice(resolverAddress: Address, chainId?: number) {
     requestType: number,
     value?: bigint
   ) => {
+    if (READ_ONLY_EXPLORER_MODE) {
+      toast.error("Oracle write flows are disabled pending verification");
+      return;
+    }
     if (!chainId) return;
     writeContract(
       {
@@ -46,7 +51,7 @@ export function usePriceRequest(resolverAddress: Address, requestId: bigint, cha
 }
 
 export function useOracleRegistry(chainId?: number) {
-  const registryAddress = process.env.NEXT_PUBLIC_ORACLE_REGISTRY as Address;
+  const registryAddress = chainId ? getContractAddresses(chainId).oracleRegistry : undefined;
 
   const { data: oracleCount, isLoading: countLoading } = useReadContract({
     address: registryAddress,

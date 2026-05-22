@@ -86,7 +86,9 @@ export interface ChainConfig {
   name: string;
   rpc: string;
   explorer: string;
-  factoryAddress: Address;
+  status: "live" | "unavailable";
+  statusReason?: string;
+  factoryAddress?: Address;
   auctionManagerAddress?: Address;
   oracleResolverAddress?: Address;
   oracleRegistryAddress?: Address;

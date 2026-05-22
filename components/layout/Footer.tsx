@@ -14,7 +14,7 @@ export function Footer() {
             Explore
           </Link>
           <Link href="/create" className="hover:underline">
-            Create
+            Create Disabled
           </Link>
           <Link href="/portfolio" className="hover:underline">
             Portfolio

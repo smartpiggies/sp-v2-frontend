@@ -43,8 +43,8 @@ export default function Portfolio() {
       {/* Content */}
       <Card className="w-full max-w-4xl p-6">
         <p className="text-center text-muted-foreground py-12">
-          No {tab.toLowerCase()} options found. Once you interact with deployed contracts,
-          your positions will appear here.
+          No {tab.toLowerCase()} options found. This read-only V1 explorer will show
+          indexed Arbitrum positions after backend indexing is wired.
         </p>
       </Card>
     </main>
